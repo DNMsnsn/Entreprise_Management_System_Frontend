@@ -4,17 +4,37 @@
 // Le cookie de refresh reste donc "first-party" (il fonctionne même sur
 // Safari/iOS) et il n'y a plus de CORS à gérer.
 //
-// Variable à définir dans Cloudflare Pages : API_URL = https://xxx.onrender.com
+// Variable à définir dans Cloudflare Pages (environnement Production) :
+//   API_URL = https://xxx.onrender.com
+
+function json(status, error) {
+    return new Response(JSON.stringify({ error }), {
+        status,
+        headers: { "Content-Type": "application/json" },
+    });
+}
+
 export async function onRequest({ request, env }) {
-    if (!env.API_URL) {
-        return new Response(JSON.stringify({ error: "API_URL n'est pas configurée" }), {
-            status: 500,
-            headers: { "Content-Type": "application/json" },
-        });
+    let base = String(env.API_URL ?? "").trim();
+
+    if (!base) {
+        return json(500, "Proxy : la variable API_URL n'est pas définie dans Cloudflare Pages (environnement Production).");
+    }
+    if (!/^https?:\/\//i.test(base)) {
+        base = `https://${base}`; // tolère une URL saisie sans "https://"
     }
 
-    const url = new URL(request.url);
-    const target = new URL(url.pathname + url.search, env.API_URL);
+    let target;
+    try {
+        const url = new URL(request.url);
+        target = new URL(url.pathname + url.search, base);
+    } catch {
+        return json(500, "Proxy : la variable API_URL n'est pas une URL valide.");
+    }
 
-    return fetch(new Request(target, request));
+    try {
+        return await fetch(new Request(target, request));
+    } catch {
+        return json(502, "Le backend est injoignable. Il est peut-être en train de démarrer : réessayez dans une minute.");
+    }
 }
