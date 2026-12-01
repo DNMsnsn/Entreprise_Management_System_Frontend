@@ -1,0 +1,162 @@
+/* =========================================================
+   Page de connexion – palette professionnelle JBuild
+   Utilise les variables définies dans dashboard.css.
+   Charge dashboard.css globalement avant ce fichier.
+   ========================================================= */
+
+.auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding:
+        calc(16px + var(--safe-top))
+        calc(16px + var(--safe-right))
+        calc(16px + var(--safe-bottom))
+        calc(16px + var(--safe-left));
+    background: linear-gradient(145deg, var(--nav) 0%, #1D315D 100%);
+}
+
+.auth-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 400px;
+    padding: 28px 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-title {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+.auth-sub {
+    margin: -8px 0 4px;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.auth-field > span {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+/* 16px minimum : évite le zoom automatique d'iOS */
+.auth-field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.auth-field input::placeholder {
+    color: #8994A8;
+}
+
+.auth-field input:focus {
+    border-color: var(--accent);
+    outline: 3px solid rgba(52, 81, 198, 0.18);
+    outline-offset: 0;
+}
+
+/* Champ mot de passe avec bouton Afficher / Masquer */
+.auth-password {
+    position: relative;
+}
+
+.auth-password input {
+    padding-right: 96px;
+}
+
+.auth-toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background 0.15s, color 0.15s;
+}
+
+.auth-toggle:hover {
+    background: var(--surface-alt);
+    color: var(--accent-strong);
+}
+
+.auth-error {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #F2CACA;
+    border-radius: var(--radius-s);
+    background: #FCE8E8;
+    color: #991B1B;
+    font-size: 0.9375rem;
+}
+
+/* Bouton principal */
+.auth-submit {
+    min-height: 48px;
+    margin-top: 4px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-s);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(52, 81, 198, 0.18);
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.auth-submit:hover:not(:disabled) {
+    border-color: var(--accent-strong);
+    background: var(--accent-strong);
+}
+
+.auth-submit:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.auth-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (min-width: 700px) {
+    .auth-card {
+        padding: 36px 32px;
+    }
+}
+
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    .auth-field input,
+    .auth-toggle,
+    .auth-submit {
+        transition: none;
+    }
+}
